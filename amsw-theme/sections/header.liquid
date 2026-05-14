@@ -1,0 +1,35 @@
+<header class="site-header">
+  <div class="site-header__logo">
+    <a href="/">AMSW<span>.</span></a>
+  </div>
+
+  <nav>
+    <ul class="site-nav">
+      {% for link in linklists[section.settings.menu].links %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="site-header__icons">
+    <a href="/search" class="site-header__icon">Search</a>
+    <a href="/cart" class="site-header__icon">
+      Bag
+      <span class="cart-count">{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

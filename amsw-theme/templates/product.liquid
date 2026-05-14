@@ -1,0 +1,55 @@
+{% assign product = product %}
+
+<div class="product-page">
+  <div class="product-page__gallery">
+    {% for image in product.images %}
+      <img src="{{ image | img_url: '800x1067', crop: 'center' }}"
+           alt="{{ image.alt | escape }}"
+           loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+           style="display:{% if forloop.first %}block{% else %}none{% endif %};">
+    {% endfor %}
+  </div>
+
+  <div class="product-page__info">
+    <div class="product-page__type">{{ product.type }}</div>
+    <h1 class="product-page__title">{{ product.title }}</h1>
+    <div class="product-page__price">{{ product.price | money }}</div>
+
+    {% form 'product', product %}
+      {% if product.has_only_default_variant == false %}
+        {% for option in product.options_with_values %}
+          {% if option.name == 'Size' %}
+            <div class="product-page__sizes">
+              <div class="sizes-label">Select Size</div>
+              <div class="sizes-grid">
+                {% for value in option.values %}
+                  <button type="button" class="size-btn {% if forloop.first %}active{% endif %}"
+                    data-value="{{ value }}">{{ value }}</button>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      <select name="id" style="display:none;">
+        {% for variant in product.variants %}
+          <option value="{{ variant.id }}"
+            {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+            {% unless variant.available %}disabled{% endunless %}>
+            {{ variant.title }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="btn-primary product-page__add"
+        {% unless product.available %}disabled{% endunless %}>
+        {% if product.available %}Add to Bag{% else %}Sold Out{% endif %}
+      </button>
+    {% endform %}
+
+    <div class="product-page__desc">
+      {{ product.description }}
+    </div>
+  </div>
+</div>

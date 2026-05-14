@@ -1,0 +1,55 @@
+<section class="email-signup">
+  <div class="email-signup__label">{{ section.settings.label }}</div>
+  <div class="email-signup__title reveal">{{ section.settings.title }}</div>
+  <p class="email-signup__sub reveal reveal-delay-1">{{ section.settings.subtitle }}</p>
+
+  {% form 'customer', class: 'email-signup__form reveal reveal-delay-2' %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <input class="email-signup__input" type="email" name="contact[email]"
+           placeholder="{{ section.settings.placeholder }}" required>
+    <button type="submit" class="email-signup__btn">{{ section.settings.button_text }}</button>
+  {% endform %}
+</section>
+
+{% schema %}
+{
+  "name": "Email Signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Inner Circle"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Early access.\nFirst drop."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Join the list. Get access to new drops 48 hours before anyone else."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Join"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Email Signup"
+    }
+  ]
+}
+{% endschema %}

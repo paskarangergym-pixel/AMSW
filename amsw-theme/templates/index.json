@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "SS26 Collection — Drop 01",
+        "title_line1": "Anger",
+        "title_line2": "Management",
+        "title_line3": "Sportswear",
+        "subtitle": "Not about violence. About control.\nDiscipline, identity, pressure — worn on your body.",
+        "cta1_text": "Shop Collection",
+        "cta1_url": "/collections/all",
+        "cta2_text": "Our Story",
+        "cta2_url": "/pages/about"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "label": "New Arrivals",
+        "title": "Drop 01\nSS26",
+        "products_to_show": 4
+      }
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "block_order": ["founded", "drop", "oversized"],
+      "blocks": {
+        "founded": {
+          "type": "value",
+          "settings": { "value": "2007", "label": "Founded" }
+        },
+        "drop": {
+          "type": "value",
+          "settings": { "value": "6 wks", "label": "Drop cycle" }
+        },
+        "oversized": {
+          "type": "value",
+          "settings": { "value": "100%", "label": "Oversized cut" }
+        }
+      }
+    },
+    "features-bar": {
+      "type": "features-bar",
+      "block_order": ["f1","f2","f3","f4"],
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "◈", "title": "Heavyweight Only", "text": "380–450GSM fabrics exclusively. No lightweight cuts. No compromise." } },
+        "f2": { "type": "feature", "settings": { "icon": "◉", "title": "Oversized Always", "text": "Every cut is oversized by design. One size larger than standard." } },
+        "f3": { "type": "feature", "settings": { "icon": "◌", "title": "Limited Drops", "text": "6-week drop cycles. Limited quantities. Once it's gone, it's gone." } },
+        "f4": { "type": "feature", "settings": { "icon": "◆", "title": "Free Returns", "text": "30-day hassle-free returns. No questions asked." } }
+      }
+    },
+    "email-signup": {
+      "type": "email-signup",
+      "settings": {
+        "label": "Inner Circle",
+        "title": "Early access.\nFirst drop.",
+        "subtitle": "Join the list. Get access to new drops 48 hours before anyone else.",
+        "placeholder": "Your email address",
+        "button_text": "Join"
+      }
+    }
+  },
+  "order": ["hero", "featured-collection", "manifesto", "features-bar", "email-signup"]
+}

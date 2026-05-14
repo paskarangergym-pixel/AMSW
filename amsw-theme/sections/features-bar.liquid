@@ -1,0 +1,52 @@
+<div class="features">
+  {% for block in section.blocks %}
+    <div class="feature reveal reveal-delay-{{ forloop.index }}" {{ block.shopify_attributes }}>
+      <div class="feature__icon">{{ block.settings.icon }}</div>
+      <div class="feature__title">{{ block.settings.title }}</div>
+      <p class="feature__text">{{ block.settings.text }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Features Bar",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji or symbol)",
+          "default": "◈"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Heavyweight Only"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "380–450GSM fabrics exclusively. No lightweight cuts."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Bar",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "◈", "title": "Heavyweight Only", "text": "380–450GSM fabrics exclusively. No lightweight cuts. No compromise." } },
+        { "type": "feature", "settings": { "icon": "◉", "title": "Oversized Always", "text": "Every cut is oversized by design. One size larger than standard." } },
+        { "type": "feature", "settings": { "icon": "◌", "title": "Limited Drops", "text": "6-week drop cycles. Limited quantities. Once it's gone, it's gone." } },
+        { "type": "feature", "settings": { "icon": "◆", "title": "Free Returns", "text": "30-day hassle-free returns. No questions asked." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

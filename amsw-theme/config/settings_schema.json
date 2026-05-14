@@ -1,0 +1,33 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AMSW",
+    "theme_version": "1.0.0",
+    "theme_author": "AMSW",
+    "theme_documentation_url": "https://amsw.com",
+    "theme_support_url": "https://amsw.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Accent color (red)",
+        "default": "#c0100a"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#080808"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#ede9e3"
+      }
+    ]
+  }
+]

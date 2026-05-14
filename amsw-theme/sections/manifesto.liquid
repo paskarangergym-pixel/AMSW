@@ -1,0 +1,70 @@
+<section class="manifesto">
+  <div class="manifesto__grid">
+    <div class="reveal">
+      <div class="manifesto__quote">
+        {{ section.settings.quote | replace: '[red]', '<em>' | replace: '[/red]', '</em>' }}
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="manifesto__text">{{ section.settings.story }}</div>
+      <div class="manifesto__values">
+        {% for block in section.blocks %}
+          <div class="value-item" {{ block.shopify_attributes }}>
+            <strong>{{ block.settings.value }}</strong>
+            {{ block.settings.label }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "Quote (wrap red text in [red][/red])",
+      "default": "<p>\"What do you actually [red]need?[/red]\"</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "story",
+      "label": "Brand story",
+      "default": "<p>A teacher once asked that question. The answer changed everything.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "2007"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Founded"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Manifesto",
+      "blocks": [
+        { "type": "value", "settings": { "value": "2007", "label": "Founded" } },
+        { "type": "value", "settings": { "value": "6 wks", "label": "Drop cycle" } },
+        { "type": "value", "settings": { "value": "100%", "label": "Oversized cut" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,87 @@
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <div class="site-footer__brand-name">AMSW<span>.</span></div>
+      <p class="site-footer__tagline">{{ section.settings.tagline }}</p>
+    </div>
+    {% for block in section.blocks %}
+      <div {{ block.shopify_attributes }}>
+        <div class="site-footer__col-title">{{ block.settings.title }}</div>
+        <ul class="site-footer__links">
+          {% assign links = linklists[block.settings.menu] %}
+          {% for link in links.links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__copy">© {{ 'now' | date: '%Y' }} AMSW — Anger Management Sportswear. All rights reserved.</div>
+    <div class="site-footer__socials">
+      {% if section.settings.instagram_url != blank %}
+        <a href="{{ section.settings.instagram_url }}" target="_blank">Instagram</a>
+      {% endif %}
+      {% if section.settings.tiktok_url != blank %}
+        <a href="{{ section.settings.tiktok_url }}" target="_blank">TikTok</a>
+      {% endif %}
+      {% if section.settings.spotify_url != blank %}
+        <a href="{{ section.settings.spotify_url }}" target="_blank">Spotify</a>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Anger Management Sportswear.\nFounded 2007. Built on discipline,\nidentity, and self-control."
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "spotify_url",
+      "label": "Spotify URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column title",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

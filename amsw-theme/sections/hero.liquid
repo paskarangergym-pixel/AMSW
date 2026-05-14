@@ -1,0 +1,100 @@
+<section class="hero">
+  <div class="hero__bg">
+    {% if section.settings.background_image %}
+      <img class="hero__bg-image"
+        src="{{ section.settings.background_image | img_url: '1920x' }}"
+        alt="Hero background">
+    {% endif %}
+  </div>
+  <div class="hero__line-v"></div>
+  <div class="hero__year">Est. 2007 — Copenhagen</div>
+
+  <div class="hero__content">
+    <div class="hero__tag">{{ section.settings.eyebrow }}</div>
+    <h1 class="hero__title">
+      {{ section.settings.title_line1 }}
+      <span class="line--outline">{{ section.settings.title_line2 }}</span>
+      <span class="line--red">{{ section.settings.title_line3 }}</span>
+    </h1>
+    <p class="hero__sub">{{ section.settings.subtitle }}</p>
+    <div class="hero__actions">
+      <a href="{{ section.settings.cta1_url }}" class="btn-primary">{{ section.settings.cta1_text }}</a>
+      <a href="{{ section.settings.cta2_url }}" class="btn-ghost">{{ section.settings.cta2_text }}</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "SS26 Collection — Drop 01"
+    },
+    {
+      "type": "text",
+      "id": "title_line1",
+      "label": "Title line 1",
+      "default": "Anger"
+    },
+    {
+      "type": "text",
+      "id": "title_line2",
+      "label": "Title line 2 (outline)",
+      "default": "Management"
+    },
+    {
+      "type": "text",
+      "id": "title_line3",
+      "label": "Title line 3 (red)",
+      "default": "Sportswear"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Not about violence. About control.\nDiscipline, identity, pressure — worn on your body."
+    },
+    {
+      "type": "text",
+      "id": "cta1_text",
+      "label": "Primary button text",
+      "default": "Shop Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta1_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta2_text",
+      "label": "Ghost button text",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "cta2_url",
+      "label": "Ghost button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}
